@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Triángulo Negro OVNI — Informe de Investigación</title>
+
+    <!-- Meta tags para redes sociales -->
+    <meta property="og:title" content="El Triángulo Negro OVNI — Informe de Investigación">
+    <meta property="og:description" content="Investigación exhaustiva sobre los avistamientos de aeronaves triangulares desconocidas. 5,000+ avistamientos en 40+ países desde 1982.">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El Triángulo Negro OVNI — Informe">
+    <meta name="twitter:description" content="5,000+ avistamientos. 40+ países. La investigación más completa sobre los Triángulos Negros.">
+    <meta name="description" content="Informe de investigación sobre el fenómeno de los Triángulos Negros OVNI. Casos, historia, teorías y evidencia.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::selection { background: #CCF32F; color: #000000; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111111; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CCF32F; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse-glow { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+        @keyframes scan-line { 0% { top: -5%; } 100% { top: 105%; } }
+        @keyframes triangle-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes star-twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.8; } }
+        @keyframes beam-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 0.15; } }
+        @keyframes toast-in { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes toast-out { from { transform: translateY(0); opacity: 1; } to { transform: translateY(20px); opacity: 0; } }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-triangle { animation: triangle-rotate 20s linear infinite; }
+
+        .scan-overlay::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(204,243,47,0.4), transparent);
+            animation: scan-line 4s linear infinite;
+        }
+
+        .timeline-line { background: linear-gradient(to bottom, transparent, #CCF32F, #CCF32F, transparent); }
+
+        .card-hover { transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(204,243,47,0.15);
+            border-color: rgba(204,243,47,0.3);
+        }
+
+        .evidence-card { position: relative; }
+        .evidence-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #CCF32F, transparent);
+            opacity: 0;
+            transition: opacity 300ms;
+        }
+        .evidence-card:hover::before { opacity: 1; }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(204,243,47,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(204,243,47,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .stat-card { background: linear-gradient(135deg, rgba(204,243,47,0.05) 0%, transparent 60%); }
+        .glow-text { text-shadow: 0 0 40px rgba(204,243,47,0.3); }
+
+        .share-btn {
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .share-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        .share-btn:active {
+            transform: scale(0.95);
+        }
+
+        .toast {
+            animation: toast-in 0.3s ease-out forwards;
+        }
+        .toast.hiding {
+            animation: toast-out 0.3s ease-in forwards;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            transition: opacity 300ms;
+        }
+        .modal-content {
+            transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#CCF32F',
+                        'brand-hover': '#BCE325',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-white grid-bg">
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2"></div>
+
+    <!-- Modal de instrucciones -->
+    <div id="saveModal" class="fixed inset-0 z-[90] hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-lg bg-neutral-900 border border-white/10 rounded-3xl p-8 md:p-10">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-medium">Guardar en tu equipo</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-4 p-4 bg-white/5 rounded-xl">
+                    <div class="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-brand font-bold text-sm">1</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-medium mb-1">En tu computadora</div>
+                        <p class="text-xs text-neutral-400">Presiona <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-xs font-mono">Ctrl + S</kbd> (o <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-xs font-mono">Cmd + S</kbd> en Mac) y guarda como <code class="text-brand text-xs">triangulo-negro-ovni.html</code></p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 bg-white/5 rounded-xl">
+                    <div class="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-brand font-bold text-sm">2</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-medium mb-1">En tu celular</div>
+                        <p class="text-xs text-neutral-400">Toca el botón <strong class="text-white">⋯</strong> (tres puntos) del navegador y selecciona <strong class="text-white">"Guardar página"</strong> o <strong class="text-white">"Descargar"</strong></p>
+                    </div>
+                </div>
+                <div class="flex gap-4 p-4 bg-white/5 rounded-xl">
+                    <div class="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-brand font-bold text-sm">3</span>
+                    </div>
+                    <div>
+                        <div class="text-sm font-medium mb-1">Para compartir en redes</div>
+                        <p class="text-xs text-neutral-400">Sube el archivo a un hosting gratuito como <strong class="text-white">GitHub Pages</strong>, <strong class="text-white">Netlify</strong> o <strong class="text-white">Neocities</strong> y usa el enlace público</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/5">
+                <button onclick="downloadFile()" class="w-full py-3 bg-brand text-black font-medium rounded-full hover:bg-brand-hover transition-colors text-sm">
+                    Descargar archivo directamente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-black/70 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8">
+                    <svg viewBox="0 0 32 32" class="w-full h-full">
+                        <polygon points="16,2 30,28 2,28" fill="none" stroke="#CCF32F" stroke-width="2"/>
+                        <circle cx="16" cy="18" r="3" fill="#CCF32F" opacity="0.6"/>
+                    </svg>
+                </div>
+                <span class="font-semibold text-sm tracking-wider uppercase">Proyecto Triángulo</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400">
+                <a href="#introduccion" class="hover:text-brand transition-colors duration-150">Introducción</a>
+                <a href="#historia" class="hover:text-brand transition-colors duration-150">Historia</a>
+                <a href="#casos" class="hover:text-brand transition-colors duration-150">Casos</a>
+                <a href="#caracteristicas" class="hover:text-brand transition-colors duration-150">Características</a>
+                <a href="#teorias" class="hover:text-brand transition-colors duration-150">Teorías</a>
+                <a href="#conclusion" class="hover:text-brand transition-colors duration-150">Conclusión</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-neutral-400 hover:text-white transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 px-6 py-4 space-y-3">
+            <a href="#introduccion" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Introducción</a>
+            <a href="#historia" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Historia</a>
+            <a href="#casos" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Casos</a>
+            <a href="#caracteristicas" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Características</a>
+            <a href="#teorias" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Teorías</a>
+            <a href="#conclusion" class="block text-sm text-neutral-400 hover:text-brand transition-colors">Conclusión</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="relative min-h-[90vh] flex items-center overflow-hidden scan-overlay">
+        <div class="absolute inset-0">
+            <svg class="w-full h-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <radialGradient id="skyGrad" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#0a0a1a"/><stop offset="100%" stop-color="#000000"/></radialGradient>
+                    <radialGradient id="glow1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.8"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff3333" stop-opacity="0.7"/><stop offset="100%" stop-color="#ff3333" stop-opacity="0"/></radialGradient>
+                    <filter id="blur1"><feGaussianBlur stdDeviation="3"/></filter>
+                    <filter id="blur2"><feGaussianBlur stdDeviation="8"/></filter>
+                    <filter id="blur3"><feGaussianBlur stdDeviation="15"/></filter>
+                    <linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="40%" stop-color="#0d0d1a"/><stop offset="100%" stop-color="#050510"/></linearGradient>
+                    <linearGradient id="hullEdge" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#333355" stop-opacity="0.6"/><stop offset="100%" stop-color="#111122" stop-opacity="0.2"/></linearGradient>
+                </defs>
+                <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+                <circle cx="150" cy="80" r="1" fill="white" opacity="0.3"/>
+                <circle cx="320" cy="200" r="0.8" fill="white" opacity="0.5" style="animation:star-twinkle 3s ease-in-out infinite;"/>
+                <circle cx="500" cy="120" r="1.2" fill="white" opacity="0.4"/>
+                <circle cx="680" cy="300" r="0.6" fill="white" opacity="0.6" style="animation:star-twinkle 4s ease-in-out infinite 1s;"/>
+                <circle cx="850" cy="60" r="1" fill="white" opacity="0.3"/>
+                <circle cx="1020" cy="180" r="0.8" fill="white" opacity="0.5" style="animation:star-twinkle 2.5s ease-in-out infinite 0.5s;"/>
+                <circle cx="1200" cy="90" r="1.1" fill="white" opacity="0.4"/>
+                <circle cx="1400" cy="250" r="0.7" fill="white" opacity="0.6" style="animation:star-twinkle 3.5s ease-in-out infinite 2s;"/>
+                <circle cx="1600" cy="150" r="1" fill="white" opacity="0.3"/>
+                <circle cx="1780" cy="70" r="0.9" fill="white" opacity="0.5"/>
+                <circle cx="100" cy="400" r="0.6" fill="white" opacity="0.4" style="animation:star-twinkle 5s ease-in-out infinite;"/>
+                <circle cx="250" cy="600" r="0.8" fill="white" opacity="0.3"/>
+                <circle cx="1700" cy="500" r="1" fill="white" opacity="0.4" style="animation:star-twinkle 4s ease-in-out infinite 1.5s;"/>
+                <circle cx="1800" cy="300" r="0.7" fill="white" opacity="0.5"/>
+                <circle cx="400" cy="700" r="0.5" fill="white" opacity="0.3"/>
+                <circle cx="1550" cy="650" r="0.9" fill="white" opacity="0.4" style="animation:star-twinkle 3s ease-in-out infinite 0.8s;"/>
+                <circle cx="750" cy="500" r="0.6" fill="white" opacity="0.5"/>
+                <circle cx="1300" cy="400" r="1.2" fill="white" opacity="0.3" style="animation:star-twinkle 6s ease-in-out infinite;"/>
+                <g transform="translate(960,420)">
+                    <polygon points="0,-20 120,350 -120,350" fill="#CCF32F" opacity="0.03" filter="url(#blur3)" style="animation:beam-pulse 4s ease-in-out infinite;"/>
+                    <ellipse cx="0" cy="0" rx="280" ry="120" fill="#CCF32F" opacity="0.04" filter="url(#blur3)"/>
+                    <polygon points="0,-140 -320,160 320,160" fill="url(#hullGrad)" stroke="url(#hullEdge)" stroke-width="1.5"/>
+                    <line x1="0" y1="-140" x2="0" y2="160" stroke="#222244" stroke-width="0.5" opacity="0.4"/>
+                    <line x1="-160" y1="60" x2="160" y2="60" stroke="#222244" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="0" y1="-60" x2="-240" y2="160" stroke="#222244" stroke-width="0.3" opacity="0.2"/>
+                    <line x1="0" y1="-60" x2="240" y2="160" stroke="#222244" stroke-width="0.3" opacity="0.2"/>
+                    <polygon points="0,-140 -320,160 320,160" fill="none" stroke="#CCF32F" stroke-width="0.5" opacity="0.15"/>
+                    <circle cx="0" cy="-140" r="20" fill="url(#glow1)" filter="url(#blur2)"/>
+                    <circle cx="0" cy="-140" r="6" fill="#CCF32F" opacity="0.9"/><circle cx="0" cy="-140" r="3" fill="white"/>
+                    <circle cx="-320" cy="160" r="18" fill="url(#glow1)" filter="url(#blur2)"/>
+                    <circle cx="-320" cy="160" r="5" fill="#CCF32F" opacity="0.85"/><circle cx="-320" cy="160" r="2.5" fill="white"/>
+                    <circle cx="320" cy="160" r="18" fill="url(#glow1)" filter="url(#blur2)"/>
+                    <circle cx="320" cy="160" r="5" fill="#CCF32F" opacity="0.85"/><circle cx="320" cy="160" r="2.5" fill="white"/>
+                    <circle cx="0" cy="60" r="25" fill="url(#glowRed)" filter="url(#blur2)" style="animation:pulse-glow 2s ease-in-out infinite;"/>
+                    <circle cx="0" cy="60" r="4" fill="#ff3333" opacity="0.8"/><circle cx="0" cy="60" r="2" fill="#ff8888"/>
+                    <circle cx="-160" cy="10" r="2" fill="#CCF32F" opacity="0.4"/><circle cx="160" cy="10" r="2" fill="#CCF32F" opacity="0.4"/>
+                    <circle cx="-80" cy="-60" r="1.5" fill="#CCF32F" opacity="0.3"/><circle cx="80" cy="-60" r="1.5" fill="#CCF32F" opacity="0.3"/>
+                    <circle cx="-240" cy="110" r="1.5" fill="#CCF32F" opacity="0.3"/><circle cx="240" cy="110" r="1.5" fill="#CCF32F" opacity="0.3"/>
+                </g>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black/60"></div>
+        </div>
+
+        <div class="absolute right-10 top-1/2 -translate-y-1/2 opacity-5 animate-triangle hidden lg:block">
+            <svg width="400" height="400" viewBox="0 0 400 400">
+                <polygon points="200,20 380,370 20,370" fill="none" stroke="#CCF32F" stroke-width="1"/>
+                <polygon points="200,60 350,350 50,350" fill="none" stroke="#CCF32F" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand/20 bg-brand/5 mb-8">
+                    <span class="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-widest uppercase text-brand">Informe Clasificado — Nivel Reservado</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.05] mb-6 glow-text">
+                    El Triángulo<br><span class="text-brand">Negro</span> OVNI
+                </h1>
+                <p class="text-lg md:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
+                    Investigación exhaustiva sobre los avistamientos de aeronaves triangulares desconocidas,
+                    el fenómeno aéreo más documentado de las últimas décadas.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#introduccion" class="inline-flex items-center gap-2 px-7 py-3.5 bg-brand text-black font-medium text-base rounded-full hover:bg-brand-hover hover:scale-105 transition-all duration-150">
+                        Comenzar Informe
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#compartir" class="inline-flex items-center gap-2 px-7 py-3.5 border border-white/10 text-white font-medium text-base rounded-full hover:border-brand/30 hover:bg-white/5 transition-all duration-150">
+                        Compartir Informe
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex absolute bottom-16 right-6 gap-6">
+                <div class="stat-card backdrop-blur-sm border border-white/10 rounded-2xl px-6 py-4 text-center">
+                    <div class="text-3xl font-semibold text-brand">5,000+</div>
+                    <div class="text-xs text-neutral-500 mt-1">Avistamientos</div>
+                </div>
+                <div class="stat-card backdrop-blur-sm border border-white/10 rounded-2xl px-6 py-4 text-center">
+                    <div class="text-3xl font-semibold text-brand">40+</div>
+                    <div class="text-xs text-neutral-500 mt-1">Países</div>
+                </div>
+                <div class="stat-card backdrop-blur-sm border border-white/10 rounded-2xl px-6 py-4 text-center">
+                    <div class="text-3xl font-semibold text-brand">1982</div>
+                    <div class="text-xs text-neutral-500 mt-1">Primer caso</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRODUCCIÓN -->
+    <section id="introduccion" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">01 — Introducción</span>
+                    <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
+                        ¿Qué es el<br><span class="text-brand">Triángulo Negro</span>?
+                    </h2>
+                    <p class="text-neutral-400 text-lg leading-relaxed mb-6">
+                        Los <strong class="text-white">Triángulos Negros</strong> (conocidos como <em>Black Triangles</em> o <em>Large Flying Triangles — LFTs</em>)
+                        son objetos voladores no identificados con forma triangular, generalmente de color oscuro o completamente negros,
+                        reportados en todo el mundo desde principios de la década de 1980.
+                    </p>
+                    <p class="text-neutral-400 text-lg leading-relaxed mb-8">
+                        Se caracterizan por su <strong class="text-white">enorme tamaño</strong> (comparados con un campo de fútbol),
+                        su <strong class="text-white">vuelo silencioso</strong> y la presencia de <strong class="text-white">luces en sus vértices</strong>.
+                        A diferencia de otros fenómenos OVNI, operan a baja altitud sobre zonas pobladas.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300">Silenciosos</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300">Baja altitud</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300">Luces en vértices</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300">Tamaño masivo</span>
+                        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-neutral-300">Velocidad variable</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-3xl border border-white/10 bg-[#060612] overflow-hidden">
+                        <svg viewBox="0 0 800 600" class="w-full h-[500px]">
+                            <defs>
+                                <radialGradient id="skyGrad2" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#0c0c20"/><stop offset="100%" stop-color="#030308"/></radialGradient>
+                                <radialGradient id="glowA" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.9"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient>
+                                <radialGradient id="glowR2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff4444" stop-opacity="0.8"/><stop offset="100%" stop-color="#ff4444" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="hull2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a30"/><stop offset="50%" stop-color="#0a0a18"/><stop offset="100%" stop-color="#050510"/></linearGradient>
+                                <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+                                <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+                                <filter id="b20"><feGaussianBlur stdDeviation="20"/></filter>
+                            </defs>
+                            <rect width="800" height="600" fill="url(#skyGrad2)"/>
+                            <circle cx="80" cy="50" r="1" fill="white" opacity="0.4"/><circle cx="200" cy="100" r="0.7" fill="white" opacity="0.3"/>
+                            <circle cx="350" cy="40" r="1.1" fill="white" opacity="0.5" style="animation:star-twinkle 3s infinite;"/>
+                            <circle cx="500" cy="80" r="0.8" fill="white" opacity="0.4"/><circle cx="650" cy="30" r="1" fill="white" opacity="0.3"/>
+                            <circle cx="750" cy="120" r="0.6" fill="white" opacity="0.5"/><circle cx="120" cy="500" r="0.8" fill="white" opacity="0.3"/>
+                            <circle cx="680" cy="520" r="0.7" fill="white" opacity="0.4"/>
+                            <g transform="translate(400,280)">
+                                <ellipse cx="0" cy="20" rx="250" ry="100" fill="#CCF32F" opacity="0.025" filter="url(#b20)"/>
+                                <polygon points="0,-180 -280,180 280,180" fill="url(#hull2)" stroke="#333355" stroke-width="1" opacity="0.9"/>
+                                <polygon points="0,-180 -280,180 280,180" fill="none" stroke="#CCF32F" stroke-width="0.3" opacity="0.2"/>
+                                <line x1="0" y1="-180" x2="0" y2="180" stroke="#222244" stroke-width="0.5" opacity="0.4"/>
+                                <line x1="-140" y1="0" x2="140" y2="0" stroke="#222244" stroke-width="0.5" opacity="0.3"/>
+                                <line x1="0" y1="-90" x2="-210" y2="180" stroke="#222244" stroke-width="0.3" opacity="0.2"/>
+                                <line x1="0" y1="-90" x2="210" y2="180" stroke="#222244" stroke-width="0.3" opacity="0.2"/>
+                                <circle cx="0" cy="-180" r="25" fill="url(#glowA)" filter="url(#b8)"/><circle cx="0" cy="-180" r="7" fill="#CCF32F" opacity="0.9"/><circle cx="0" cy="-180" r="3" fill="white"/>
+                                <circle cx="-280" cy="180" r="22" fill="url(#glowA)" filter="url(#b8)"/><circle cx="-280" cy="180" r="6" fill="#CCF32F" opacity="0.85"/><circle cx="-280" cy="180" r="2.5" fill="white"/>
+                                <circle cx="280" cy="180" r="22" fill="url(#glowA)" filter="url(#b8)"/><circle cx="280" cy="180" r="6" fill="#CCF32F" opacity="0.85"/><circle cx="280" cy="180" r="2.5" fill="white"/>
+                                <circle cx="0" cy="60" r="30" fill="url(#glowR2)" filter="url(#b8)" style="animation:pulse-glow 2.5s infinite;"/>
+                                <circle cx="0" cy="60" r="5" fill="#ff4444" opacity="0.8"/><circle cx="0" cy="60" r="2" fill="#ff9999"/>
+                                <circle cx="-140" cy="0" r="2.5" fill="#CCF32F" opacity="0.5"/><circle cx="140" cy="0" r="2.5" fill="#CCF32F" opacity="0.5"/>
+                                <circle cx="-70" cy="-90" r="2" fill="#CCF32F" opacity="0.4"/><circle cx="70" cy="-90" r="2" fill="#CCF32F" opacity="0.4"/>
+                                <circle cx="-210" cy="120" r="2" fill="#CCF32F" opacity="0.35"/><circle cx="210" cy="120" r="2" fill="#CCF32F" opacity="0.35"/>
+                            </g>
+                            <text x="400" y="510" text-anchor="middle" fill="#CCF32F" font-size="11" opacity="0.6" font-family="monospace">LFT — LARGE FLYING TRIANGLE</text>
+                            <text x="400" y="530" text-anchor="middle" fill="#555" font-size="9" font-family="monospace">VISTA INFERIOR · DIAGRAMA RECONSTRUCTIVO</text>
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-neutral-900 border border-white/10 rounded-2xl px-5 py-3 backdrop-blur-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center"><i data-lucide="eye" class="w-5 h-5 text-brand"></i></div>
+                            <div><div class="text-sm font-medium">Clasificación NUFORC</div><div class="text-xs text-neutral-500">Shape: Triangle</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-6"><div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div></div>
+
+    <!-- HISTORIA -->
+    <section id="historia" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">02 — Línea Temporal</span>
+                <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">Historia de los <span class="text-brand">Avistamientos</span></h2>
+                <p class="text-neutral-400 text-lg max-w-2xl mx-auto">Cuatro décadas de encuentros documentados que han desconcertado a investigadores y militares.</p>
+            </div>
+            <div class="relative">
+                <div class="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 timeline-line"></div>
+                <div class="relative flex flex-col md:flex-row items-start mb-16">
+                    <div class="md:w-1/2 md:pr-16 md:text-right pl-12 md:pl-0">
+                        <span class="text-brand font-semibold text-sm">1982</span>
+                        <h3 class="text-xl font-medium mt-1 mb-2">Hudson Valley, Nueva York</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Miles de residentes reportaron enormes formaciones triangulares con luces que se movían silenciosamente durante varios meses.</p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-black z-10"></div>
+                    <div class="md:w-1/2 md:pl-16 pl-12 mt-4 md:mt-0">
+                        <div class="rounded-xl overflow-hidden border border-white/10 w-full max-w-xs bg-[#060612]">
+                            <svg viewBox="0 0 400 250"><defs><radialGradient id="gH" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.8"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bH"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="400" height="250" fill="#080818"/><circle cx="50" cy="30" r="0.7" fill="white" opacity="0.3"/><circle cx="300" cy="40" r="0.8" fill="white" opacity="0.3"/><rect x="0" y="200" width="400" height="50" fill="#0a0a15" opacity="0.8"/><g transform="translate(200,110)"><polygon points="0,-55 -110,55 110,55" fill="#0d0d1a" stroke="#333355" stroke-width="0.8"/><circle cx="0" cy="-55" r="10" fill="url(#gH)" filter="url(#bH)"/><circle cx="0" cy="-55" r="3" fill="#CCF32F"/><circle cx="-110" cy="55" r="8" fill="url(#gH)" filter="url(#bH)"/><circle cx="-110" cy="55" r="2.5" fill="#CCF32F"/><circle cx="110" cy="55" r="8" fill="url(#gH)" filter="url(#bH)"/><circle cx="110" cy="55" r="2.5" fill="#CCF32F"/></g><text x="200" y="240" text-anchor="middle" fill="#444" font-size="8" font-family="monospace">HUDSON VALLEY 1982</text></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex flex-col md:flex-row-reverse items-start mb-16">
+                    <div class="md:w-1/2 md:pl-16 pl-12">
+                        <span class="text-brand font-semibold text-sm">1989 — 1990</span>
+                        <h3 class="text-xl font-medium mt-1 mb-2">Ola Belga</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Dos F-16 persiguieron un objeto que registró aceleraciones de 40g. El gobierno belga reconoció públicamente el fenómeno.</p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-black z-10"></div>
+                    <div class="md:w-1/2 md:pr-16 pl-12 md:pl-0 mt-4 md:mt-0 md:flex md:justify-end">
+                        <div class="rounded-xl overflow-hidden border border-white/10 w-full max-w-xs bg-[#060612]">
+                            <svg viewBox="0 0 400 250"><defs><radialGradient id="gB" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.9"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bB"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="400" height="250" fill="#080818"/><circle cx="200" cy="35" r="0.8" fill="white" opacity="0.3"/><g transform="translate(120,130) rotate(-15)"><polygon points="0,-12 -25,12 25,12" fill="#0d0d1a" stroke="#333355" stroke-width="0.8"/><circle cx="0" cy="-12" r="7" fill="url(#gB)" filter="url(#bB)"/><circle cx="0" cy="-12" r="2.5" fill="#CCF32F"/><circle cx="-25" cy="12" r="6" fill="url(#gB)" filter="url(#bB)"/><circle cx="-25" cy="12" r="2" fill="#CCF32F"/><circle cx="25" cy="12" r="6" fill="url(#gB)" filter="url(#bB)"/><circle cx="25" cy="12" r="2" fill="#CCF32F"/></g><g transform="translate(300,100)"><polygon points="0,-3 30,0 0,3 -8,0" fill="#555" opacity="0.6"/><circle cx="35" cy="0" r="3" fill="#ff6600" opacity="0.5" filter="url(#bB)"/></g><line x1="145" y1="120" x2="300" y2="100" stroke="#ff4444" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.3"/><text x="200" y="240" text-anchor="middle" fill="#444" font-size="8" font-family="monospace">BELGIAN AIR FORCE — F-16 INTERCEPT 1989</text></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex flex-col md:flex-row items-start mb-16">
+                    <div class="md:w-1/2 md:pr-16 md:text-right pl-12 md:pl-0">
+                        <span class="text-brand font-semibold text-sm">13 de marzo de 1997</span>
+                        <h3 class="text-xl font-medium mt-1 mb-2">Las Luces de Phoenix</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Miles de testigos observaron una formación en V masiva. El gobernador Symington admitió haberlo visto personalmente.</p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-black z-10"></div>
+                    <div class="md:w-1/2 md:pl-16 pl-12 mt-4 md:mt-0">
+                        <div class="rounded-xl overflow-hidden border border-white/10 w-full max-w-xs bg-[#060612]">
+                            <svg viewBox="0 0 400 250"><defs><radialGradient id="gP" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="1"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bP"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="400" height="250" fill="#080818"/><rect x="0" y="210" width="400" height="40" fill="#0a0a15"/><rect x="30" y="180" width="20" height="30" fill="#0d0d1a"/><rect x="60" y="170" width="15" height="40" fill="#0d0d1a"/><rect x="120" y="165" width="18" height="45" fill="#0d0d1a"/><rect x="175" y="160" width="12" height="50" fill="#0d0d1a"/><rect x="230" y="170" width="16" height="40" fill="#0d0d1a"/><rect x="285" y="165" width="14" height="45" fill="#0d0d1a"/><rect x="345" y="180" width="18" height="30" fill="#0d0d1a"/><g transform="translate(200,90)"><ellipse cx="0" cy="0" rx="130" ry="60" fill="#CCF32F" opacity="0.03" filter="url(#bP)"/><line x1="0" y1="-50" x2="-35" y2="-20" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><line x1="0" y1="-50" x2="35" y2="-20" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><line x1="-35" y1="-20" x2="-70" y2="10" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><line x1="35" y1="-20" x2="70" y2="10" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><line x1="-70" y1="10" x2="-105" y2="40" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><line x1="70" y1="10" x2="105" y2="40" stroke="#CCF32F" stroke-width="0.3" opacity="0.15"/><circle cx="0" cy="-50" r="15" fill="url(#gP)" filter="url(#bP)"/><circle cx="0" cy="-50" r="5" fill="#CCF32F"/><circle cx="0" cy="-50" r="2" fill="white"/><circle cx="-35" cy="-20" r="12" fill="url(#gP)" filter="url(#bP)"/><circle cx="-35" cy="-20" r="4" fill="#CCF32F"/><circle cx="35" cy="-20" r="12" fill="url(#gP)" filter="url(#bP)"/><circle cx="35" cy="-20" r="4" fill="#CCF32F"/><circle cx="-70" cy="10" r="10" fill="url(#gP)" filter="url(#bP)"/><circle cx="-70" cy="10" r="3.5" fill="#CCF32F"/><circle cx="70" cy="10" r="10" fill="url(#gP)" filter="url(#bP)"/><circle cx="70" cy="10" r="3.5" fill="#CCF32F"/><circle cx="-105" cy="40" r="9" fill="url(#gP)" filter="url(#bP)"/><circle cx="-105" cy="40" r="3" fill="#CCF32F"/><circle cx="105" cy="40" r="9" fill="url(#gP)" filter="url(#bP)"/><circle cx="105" cy="40" r="3" fill="#CCF32F"/></g><text x="200" y="240" text-anchor="middle" fill="#444" font-size="8" font-family="monospace">PHOENIX ARIZONA — MARCH 13 1997</text></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex flex-col md:flex-row-reverse items-start mb-16">
+                    <div class="md:w-1/2 md:pl-16 pl-12">
+                        <span class="text-brand font-semibold text-sm">2000 — 2005</span>
+                        <h3 class="text-xl font-medium mt-1 mb-2">Ola de Illinois</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Múltiples oficiales de policía persiguieron un triángulo negro masivo durante 30 minutos sobre Scott AFB.</p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-black z-10"></div>
+                    <div class="md:w-1/2 md:pr-16 pl-12 md:pl-0 mt-4 md:mt-0 md:flex md:justify-end">
+                        <div class="rounded-xl overflow-hidden border border-white/10 w-full max-w-xs bg-[#060612]">
+                            <svg viewBox="0 0 400 250"><defs><radialGradient id="gI" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.8"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bI"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="400" height="250" fill="#080818"/><rect x="0" y="200" width="400" height="50" fill="#0a0a15"/><line x1="200" y1="200" x2="200" y2="250" stroke="#222" stroke-width="1" stroke-dasharray="8,8"/><g transform="translate(200,100)"><polygon points="0,-40 -100,40 100,40" fill="#0d0d1a" stroke="#333355" stroke-width="0.8"/><circle cx="0" cy="-40" r="10" fill="url(#gI)" filter="url(#bI)"/><circle cx="0" cy="-40" r="3" fill="#CCF32F"/><circle cx="-100" cy="40" r="8" fill="url(#gI)" filter="url(#bI)"/><circle cx="-100" cy="40" r="2.5" fill="#CCF32F"/><circle cx="100" cy="40" r="8" fill="url(#gI)" filter="url(#bI)"/><circle cx="100" cy="40" r="2.5" fill="#CCF32F"/><circle cx="0" cy="15" r="6" fill="#ff3333" opacity="0.3" filter="url(#bI)"/><circle cx="0" cy="15" r="2" fill="#ff4444" opacity="0.6"/></g><line x1="330" y1="60" x2="330" y2="140" stroke="#CCF32F" stroke-width="0.5" opacity="0.4"/><text x="340" y="105" fill="#CCF32F" font-size="7" opacity="0.5" font-family="monospace">~100m</text><text x="200" y="240" text-anchor="middle" fill="#444" font-size="8" font-family="monospace">SCOTT AFB ILLINOIS — JAN 5 2000</text></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex flex-col md:flex-row items-start">
+                    <div class="md:w-1/2 md:pr-16 md:text-right pl-12 md:pl-0">
+                        <span class="text-brand font-semibold text-sm">2019 — Presente</span>
+                        <h3 class="text-xl font-medium mt-1 mb-2">Avistamientos Globales Modernos</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Con smartphones, los avistamientos continúan en Europa, Latinoamérica y Asia. Las audiencias del Congreso 2023 reavivaron el interés.</p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-brand border-4 border-black z-10"></div>
+                    <div class="md:w-1/2 md:pl-16 pl-12 mt-4 md:mt-0">
+                        <div class="rounded-xl overflow-hidden border border-white/10 w-full max-w-xs bg-[#060612]">
+                            <svg viewBox="0 0 400 250"><defs><radialGradient id="gM" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.8"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bM"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="400" height="250" fill="#080818"/><g transform="translate(80,70) scale(0.4) rotate(-10)"><polygon points="0,-40 -80,40 80,40" fill="#0d0d1a" stroke="#333355" stroke-width="1.5"/><circle cx="0" cy="-40" r="8" fill="url(#gM)" filter="url(#bM)"/><circle cx="0" cy="-40" r="2.5" fill="#CCF32F"/><circle cx="-80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="-80" cy="40" r="2" fill="#CCF32F"/><circle cx="80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="80" cy="40" r="2" fill="#CCF32F"/></g><g transform="translate(250,100) scale(0.5) rotate(5)"><polygon points="0,-40 -80,40 80,40" fill="#0d0d1a" stroke="#333355" stroke-width="1.2"/><circle cx="0" cy="-40" r="8" fill="url(#gM)" filter="url(#bM)"/><circle cx="0" cy="-40" r="2.5" fill="#CCF32F"/><circle cx="-80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="-80" cy="40" r="2" fill="#CCF32F"/><circle cx="80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="80" cy="40" r="2" fill="#CCF32F"/></g><g transform="translate(160,160) scale(0.35) rotate(-5)"><polygon points="0,-40 -80,40 80,40" fill="#0d0d1a" stroke="#333355" stroke-width="1.8"/><circle cx="0" cy="-40" r="8" fill="url(#gM)" filter="url(#bM)"/><circle cx="0" cy="-40" r="2.5" fill="#CCF32F"/><circle cx="-80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="-80" cy="40" r="2" fill="#CCF32F"/><circle cx="80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="80" cy="40" r="2" fill="#CCF32F"/></g><g transform="translate(340,60) scale(0.25) rotate(15)"><polygon points="0,-40 -80,40 80,40" fill="#0d0d1a" stroke="#333355" stroke-width="2"/><circle cx="0" cy="-40" r="8" fill="url(#gM)" filter="url(#bM)"/><circle cx="0" cy="-40" r="2" fill="#CCF32F"/><circle cx="-80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="-80" cy="40" r="1.5" fill="#CCF32F"/><circle cx="80" cy="40" r="6" fill="url(#gM)" filter="url(#bM)"/><circle cx="80" cy="40" r="1.5" fill="#CCF32F"/></g><text x="200" y="240" text-anchor="middle" fill="#444" font-size="8" font-family="monospace">GLOBAL SIGHTINGS 2019–PRESENT</text></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASOS DESTACADOS -->
+    <section id="casos" class="py-24 px-6 bg-neutral-950/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">03 — Casos Destacados</span>
+                <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">Los Casos Más <span class="text-brand">Documentados</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="evidence-card card-hover bg-black border border-white/10 rounded-3xl overflow-hidden">
+                    <div class="bg-[#060612]">
+                        <svg viewBox="0 0 800 400"><defs><radialGradient id="gCP" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="1"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><filter id="bCP"><feGaussianBlur stdDeviation="10"/></filter></defs><rect width="800" height="400" fill="#060612"/><rect x="0" y="320" width="800" height="80" fill="#0a0a15"/><rect x="40" y="280" width="30" height="40" fill="#0d0d1a"/><rect x="80" y="260" width="22" height="60" fill="#0d0d1a"/><rect x="155" y="250" width="25" height="70" fill="#0d0d1a"/><rect x="230" y="240" width="18" height="80" fill="#0d0d1a"/><rect x="300" y="255" width="20" height="65" fill="#0d0d1a"/><rect x="445" y="245" width="15" height="75" fill="#0d0d1a"/><rect x="510" y="265" width="24" height="55" fill="#0d0d1a"/><rect x="585" y="255" width="20" height="65" fill="#0d0d1a"/><rect x="660" y="270" width="22" height="50" fill="#0d0d1a"/><rect x="735" y="265" width="25" height="55" fill="#0d0d1a"/><g transform="translate(400,130)"><ellipse cx="0" cy="10" rx="200" ry="80" fill="#CCF32F" opacity="0.03" filter="url(#bCP)"/><line x1="0" y1="-70" x2="-50" y2="-30" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><line x1="0" y1="-70" x2="50" y2="-30" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><line x1="-50" y1="-30" x2="-100" y2="10" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><line x1="50" y1="-30" x2="100" y2="10" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><line x1="-100" y1="10" x2="-150" y2="50" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><line x1="100" y1="10" x2="150" y2="50" stroke="#CCF32F" stroke-width="0.4" opacity="0.12"/><circle cx="0" cy="-70" r="18" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="0" cy="-70" r="6" fill="#CCF32F"/><circle cx="0" cy="-70" r="2.5" fill="white"/><circle cx="-50" cy="-30" r="15" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="-50" cy="-30" r="5" fill="#CCF32F"/><circle cx="50" cy="-30" r="15" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="50" cy="-30" r="5" fill="#CCF32F"/><circle cx="-100" cy="10" r="13" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="-100" cy="10" r="4.5" fill="#CCF32F"/><circle cx="100" cy="10" r="13" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="100" cy="10" r="4.5" fill="#CCF32F"/><circle cx="-150" cy="50" r="11" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="-150" cy="50" r="4" fill="#CCF32F"/><circle cx="150" cy="50" r="11" fill="url(#gCP)" filter="url(#bCP)"/><circle cx="150" cy="50" r="4" fill="#CCF32F"/></g><text x="400" y="395" text-anchor="middle" fill="#333" font-size="9" font-family="monospace">PHOENIX LIGHTS — RECONSTRUCTION</text></svg>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4"><span class="px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-medium">CASO PRINCIPAL</span><span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-medium">Verificado</span></div>
+                        <h3 class="text-2xl font-medium mb-3">Luces de Phoenix — 1997</h3>
+                        <p class="text-neutral-400 leading-relaxed mb-6">Formación en V de 5 a 7 luces, objeto de 300-600m de envergadura. La USAF lo atribuyó a bengalas de A-10, pero los testigos rechazaron la explicación.</p>
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/5"><div class="text-center"><div class="text-lg font-semibold text-brand">10,000+</div><div class="text-xs text-neutral-500">Testigos</div></div><div class="text-center"><div class="text-lg font-semibold text-brand">600m</div><div class="text-xs text-neutral-500">Envergadura</div></div><div class="text-center"><div class="text-lg font-semibold text-brand">3h</div><div class="text-xs text-neutral-500">Duración</div></div></div>
+                    </div>
+                </div>
+                <div class="evidence-card card-hover bg-black border border-white/10 rounded-3xl overflow-hidden">
+                    <div class="bg-[#060612]">
+                        <svg viewBox="0 0 800 400"><defs><radialGradient id="gCB" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.9"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></radialGradient><radialGradient id="gRadar" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00ff88" stop-opacity="0.15"/><stop offset="100%" stop-color="#00ff88" stop-opacity="0"/></radialGradient><filter id="bCB"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="800" height="400" fill="#060612"/><circle cx="400" cy="200" r="160" fill="none" stroke="#00ff88" stroke-width="0.5" opacity="0.15"/><circle cx="400" cy="200" r="120" fill="none" stroke="#00ff88" stroke-width="0.3" opacity="0.1"/><circle cx="400" cy="200" r="80" fill="none" stroke="#00ff88" stroke-width="0.3" opacity="0.1"/><circle cx="400" cy="200" r="40" fill="none" stroke="#00ff88" stroke-width="0.3" opacity="0.1"/><line x1="240" y1="200" x2="560" y2="200" stroke="#00ff88" stroke-width="0.3" opacity="0.1"/><line x1="400" y1="40" x2="400" y2="360" stroke="#00ff88" stroke-width="0.3" opacity="0.1"/><line x1="400" y1="200" x2="400" y2="45" stroke="#00ff88" stroke-width="0.8" opacity="0.3" transform="rotate(30,400,200)"/><path d="M400,200 L400,45 A160,160 0 0,1 540,95 Z" fill="url(#gRadar)" transform="rotate(30,400,200)"/><g transform="translate(480,140)"><polygon points="0,-15 -22,15 22,15" fill="#CCF32F" opacity="0.15"/><polygon points="0,-15 -22,15 22,15" fill="none" stroke="#CCF32F" stroke-width="1" opacity="0.7"/><circle cx="0" cy="-15" r="3" fill="#CCF32F" opacity="0.9"/><circle cx="-22" cy="15" r="2.5" fill="#CCF32F" opacity="0.8"/><circle cx="22" cy="15" r="2.5" fill="#CCF32F" opacity="0.8"/></g><g transform="translate(320,180)"><polygon points="0,-4 8,4 -8,4" fill="#00ff88" opacity="0.6"/></g><g transform="translate(340,220)"><polygon points="0,-4 8,4 -8,4" fill="#00ff88" opacity="0.5"/></g><text x="30" y="30" fill="#00ff88" font-size="9" opacity="0.4" font-family="monospace">RADAR TRACK BELGIAN AF</text><text x="30" y="45" fill="#00ff88" font-size="8" opacity="0.3" font-family="monospace">ALT: 3000M | SPD: MACH 1.2</text><text x="30" y="60" fill="#ff4444" font-size="8" opacity="0.4" font-family="monospace">ACCEL: 40G — ANOMALY</text><g transform="translate(650,90) scale(0.8)"><polygon points="0,-50 -90,50 90,50" fill="#0d0d1a" stroke="#333355" stroke-width="0.8"/><circle cx="0" cy="-50" r="12" fill="url(#gCB)" filter="url(#bCB)"/><circle cx="0" cy="-50" r="4" fill="#CCF32F"/><circle cx="-90" cy="50" r="10" fill="url(#gCB)" filter="url(#bCB)"/><circle cx="-90" cy="50" r="3" fill="#CCF32F"/><circle cx="90" cy="50" r="10" fill="url(#gCB)" filter="url(#bCB)"/><circle cx="90" cy="50" r="3" fill="#CCF32F"/><circle cx="0" cy="20" r="8" fill="#ff3333" opacity="0.3" filter="url(#bCB)"/><circle cx="0" cy="20" r="3" fill="#ff4444" opacity="0.6"/></g><text x="400" y="395" text-anchor="middle" fill="#333" font-size="9" font-family="monospace">BELGIAN WAVE — F-16 RADAR INTERCEPT 1989</text></svg>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4"><span class="px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-medium">GUBERNAMENTAL</span><span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium">Reconocido</span></div>
+                        <h3 class="text-2xl font-medium mb-3">Ola Belga — 1989-1990</h3>
+                        <p class="text-neutral-400 leading-relaxed mb-6">F-16 con radar confirmaron el objeto. Aceleraciones de 40g, Mach 1.2 sin estela sónica. Único caso con reconocimiento gubernamental oficial.</p>
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/5"><div class="text-center"><div class="text-lg font-semibold text-brand">2,000+</div><div class="text-xs text-neutral-500">Reportes</div></div><div class="text-center"><div class="text-lg font-semibold text-brand">40g</div><div class="text-xs text-neutral-500">Aceleración</div></div><div class="text-center"><div class="text-lg font-semibold text-brand">F-16</div><div class="text-xs text-neutral-500">Interceptores</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section id="caracteristicas" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">04 — Análisis Técnico</span>
+                <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">Características <span class="text-brand">Compartidas</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="triangle" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Forma Triangular</h3><p class="text-neutral-400 text-sm leading-relaxed">Delta o triángulo equilátero. Envergadura de 30 a 600 metros.</p></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="volume-x" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Silencio Total</h3><p class="text-neutral-400 text-sm leading-relaxed">Tamaño masivo a baja altitud sin emitir ningún sonido perceptible.</p></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="lightbulb" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Configuración de Luces</h3><p class="text-neutral-400 text-sm leading-relaxed">Tres luces blancas en vértices, más una luz roja central pulsante.</p></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="gauge" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Rendimiento Extremo</h3><p class="text-neutral-400 text-sm leading-relaxed">Aceleraciones de 40g, supersónico sin onda de choque, maniobras imposibles.</p></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="arrow-down-to-line" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Baja Altitud</h3><p class="text-neutral-400 text-sm leading-relaxed">Operan entre 50 y 300m sobre zonas residenciales y bases militares.</p></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 relative overflow-hidden group"><div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full blur-3xl group-hover:bg-brand/10 transition-colors duration-500"></div><div class="relative z-10"><div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6"><i data-lucide="shield" class="w-7 h-7 text-brand"></i></div><h3 class="text-xl font-medium mb-3">Stealth Visual</h3><p class="text-neutral-400 text-sm leading-relaxed">Color negro casi invisible contra el cielo nocturno. Solo detectables por las luces.</p></div></div>
+            </div>
+            <div class="bg-black border border-white/10 rounded-3xl p-8 md:p-12">
+                <h3 class="text-xl font-medium mb-8 text-center">Comparación de Tamaño Estimado</h3>
+                <svg viewBox="0 0 900 220" class="w-full"><defs><linearGradient id="sizeGlow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#CCF32F" stop-opacity="0.1"/><stop offset="100%" stop-color="#CCF32F" stop-opacity="0"/></linearGradient></defs><rect width="900" height="220" fill="transparent"/><g transform="translate(80,110)"><polygon points="0,-8 -30,8 30,8" fill="#333366" stroke="#555588" stroke-width="0.5" opacity="0.6"/><text x="0" y="25" text-anchor="middle" fill="#666" font-size="9">F-117</text><text x="0" y="38" text-anchor="middle" fill="#444" font-size="8">20m</text></g><g transform="translate(250,110)"><polygon points="0,-12 -55,12 55,12" fill="#333366" stroke="#555588" stroke-width="0.5" opacity="0.7"/><text x="0" y="30" text-anchor="middle" fill="#666" font-size="9">B-2 Spirit</text><text x="0" y="43" text-anchor="middle" fill="#444" font-size="8">52m</text></g><g transform="translate(490,110)"><rect x="-90" y="-18" width="180" height="36" rx="18" fill="url(#sizeGlow)" opacity="0.5"/><polygon points="0,-16 -85,16 85,16" fill="#1a1a30" stroke="#CCF32F" stroke-width="0.8" opacity="0.8"/><circle cx="0" cy="-16" r="4" fill="#CCF32F" opacity="0.6"/><circle cx="-85" cy="16" r="3" fill="#CCF32F" opacity="0.5"/><circle cx="85" cy="16" r="3" fill="#CCF32F" opacity="0.5"/><text x="0" y="35" text-anchor="middle" fill="#CCF32F" font-size="9" opacity="0.8">Triángulo (medio)</text><text x="0" y="48" text-anchor="middle" fill="#CCF32F" font-size="8" opacity="0.5">150m</text></g><g transform="translate(760,110)"><rect x="-160" y="-22" width="320" height="44" rx="22" fill="url(#sizeGlow)" opacity="0.5"/><polygon points="0,-20 -155,20 155,20" fill="#1a1a30" stroke="#CCF32F" stroke-width="1" opacity="0.9"/><circle cx="0" cy="-20" r="5" fill="#CCF32F" opacity="0.7"/><circle cx="-155" cy="20" r="4" fill="#CCF32F" opacity="0.6"/><circle cx="155" cy="20" r="4" fill="#CCF32F" opacity="0.6"/><circle cx="0" cy="8" r="3" fill="#ff4444" opacity="0.4"/><text x="0" y="40" text-anchor="middle" fill="#CCF32F" font-size="9" opacity="0.8">Triángulo (Phoenix)</text><text x="0" y="53" text-anchor="middle" fill="#CCF32F" font-size="8" opacity="0.5">300-600m</text></g></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEORÍAS -->
+    <section id="teorias" class="py-24 px-6 bg-neutral-950/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">05 — Hipótesis</span>
+                <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">Teorías y <span class="text-brand">Explicaciones</span></h2>
+            </div>
+            <div class="space-y-6">
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 md:p-10"><div class="flex flex-col md:flex-row gap-8 items-start"><div class="flex-shrink-0"><div class="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center"><i data-lucide="plane" class="w-8 h-8 text-red-400"></i></div></div><div class="flex-1"><div class="flex flex-wrap items-center gap-3 mb-3"><h3 class="text-xl font-medium">Proyecto Militar Clasificado (TR-3B)</h3><span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-medium">Más aceptada</span></div><p class="text-neutral-400 leading-relaxed mb-4">Aeronaves experimentales en programas negros del Pentágono. El TR-3B usaría tecnología de plasma para reducir masa. Evolución natural stealth: F-117 → B-2 → Triángulo.</p><div class="flex flex-wrap gap-4 text-sm"><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Sigilo visual</span><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Evolución coherente</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> No explica alcance global</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> Sin pruebas</span></div></div></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 md:p-10"><div class="flex flex-col md:flex-row gap-8 items-start"><div class="flex-shrink-0"><div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center"><i data-lucide="rocket" class="w-8 h-8 text-purple-400"></i></div></div><div class="flex-1"><div class="flex flex-wrap items-center gap-3 mb-3"><h3 class="text-xl font-medium">Origen Extraterrestre</h3><span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-medium">Controversial</span></div><p class="text-neutral-400 leading-relaxed mb-4">Rendimiento de 40g, silencio absoluto, supersónico sin onda de choque excede cualquier tecnología. Presencia sobre bases militares sugiere reconnaissance.</p><div class="flex flex-wrap gap-4 text-sm"><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Explica rendimiento</span><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Presencia global</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> Sin evidencia directa</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> Especulativa</span></div></div></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 md:p-10"><div class="flex flex-col md:flex-row gap-8 items-start"><div class="flex-shrink-0"><div class="w-16 h-16 rounded-2xl bg-yellow-500/10 flex items-center justify-center"><i data-lucide="star" class="w-8 h-8 text-yellow-400"></i></div></div><div class="flex-1"><div class="flex flex-wrap items-center gap-3 mb-3"><h3 class="text-xl font-medium">Identificación Errónea</h3><span class="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-xs font-medium">Escéptica</span></div><p class="text-neutral-400 leading-relaxed mb-4">Formaciones de aviones, satélites o bengalas. En Phoenix, la USAF atribuyó las luces a bengalas LUU-2 de A-10, pero los testigos directos rechazaron la explicación.</p><div class="flex flex-wrap gap-4 text-sm"><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Algunos casos</span><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Parsimonia</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> No explica radar</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> No explica silencio</span></div></div></div></div>
+                <div class="card-hover bg-black border border-white/10 rounded-2xl p-8 md:p-10"><div class="flex flex-col md:flex-row gap-8 items-start"><div class="flex-shrink-0"><div class="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center"><i data-lucide="globe" class="w-8 h-8 text-cyan-400"></i></div></div><div class="flex-1"><div class="flex flex-wrap items-center gap-3 mb-3"><h3 class="text-xl font-medium">Ingeniería Inversa de Tecnología Recuperada</h3><span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-medium">Híbrida</span></div><p class="text-neutral-400 leading-relaxed mb-4">Tras AATIP y el testimonio de Grusch (2023), sugiere que gobiernos habrían recuperado tecnología no humana y estarían intentando replicarla.</p><div class="flex flex-wrap gap-4 text-sm"><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Coherente con testimonios</span><span class="flex items-center gap-2 text-green-400"><i data-lucide="check" class="w-4 h-4"></i> Explica ambas vistas</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> Sin confirmación</span><span class="flex items-center gap-2 text-red-400"><i data-lucide="x" class="w-4 h-4"></i> Muy especulativa</span></div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSIÓN -->
+    <section id="conclusion" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">06 — Conclusión</span>
+                    <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">¿Qué <span class="text-brand">Sabemos</span> Realmente?</h2>
+                </div>
+                <div class="space-y-6 mb-12">
+                    <div class="flex items-start gap-4 p-6 bg-black border border-white/10 rounded-2xl"><div class="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4 text-green-400"></i></div><div><h4 class="font-medium mb-1">Es un fenómeno real</h4><p class="text-neutral-400 text-sm leading-relaxed">Miles de testigos independientes incluyendo policías, pilotos y militares. Radares belgas confirmaron existencia física.</p></div></div>
+                    <div class="flex items-start gap-4 p-6 bg-black border border-white/10 rounded-2xl"><div class="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4 text-green-400"></i></div><div><h4 class="font-medium mb-1">Excede la tecnología convencional</h4><p class="text-neutral-400 text-sm leading-relaxed">Silencio total, aceleraciones de 40g, tamaño masivo a baja altitud sin paralelo en aeronáutica pública.</p></div></div>
+                    <div class="flex items-start gap-4 p-6 bg-black border border-white/10 rounded-2xl"><div class="w-8 h-8 rounded-full bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="help-circle" class="w-4 h-4 text-yellow-400"></i></div><div><h4 class="font-medium mb-1">El origen sigue sin confirmarse</h4><p class="text-neutral-400 text-sm leading-relaxed">Ningún gobierno ha confirmado oficialmente la naturaleza de estos objetos. El debate continúa abierto.</p></div></div>
+                    <div class="flex items-start gap-4 p-6 bg-black border border-white/10 rounded-2xl"><div class="w-8 h-8 rounded-full bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="help-circle" class="w-4 h-4 text-yellow-400"></i></div><div><h4 class="font-medium mb-1">Punto de inflexión</h4><p class="text-neutral-400 text-sm leading-relaxed">Audiencias del Congreso 2023, creación del AARO y creciente apertura gubernamental sugieren respuestas cercanas.</p></div></div>
+                </div>
+                <div class="relative bg-brand/5 border border-brand/20 rounded-3xl p-10 text-center">
+                    <i data-lucide="quote" class="w-10 h-10 text-brand/30 mx-auto mb-4"></i>
+                    <blockquote class="text-xl md:text-2xl font-medium leading-relaxed mb-4 italic">"No sé qué era ese objeto. Pero sí sé que no era de este mundo... o al menos, no de ningún mundo que yo conozca."</blockquote>
+                    <cite class="text-sm text-neutral-500 not-italic">— Fife Symington, ex-gobernador de Arizona, sobre las Luces de Phoenix (2007)</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN COMPARTIR -->
+    <section id="compartir" class="py-24 px-6 bg-neutral-950/50">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-xs font-bold tracking-widest uppercase text-brand mb-4 block">07 — Compartir</span>
+            <h2 class="text-3xl md:text-5xl font-medium tracking-tight leading-tight mb-4">
+                Difunde este <span class="text-brand">Informe</span>
+            </h2>
+            <p class="text-neutral-400 text-lg mb-12 max-w-xl mx-auto">
+                Guarda el informe en tu equipo o compártelo directamente en tus redes sociales.
+            </p>
+
+            <!-- Botones de redes sociales -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <!-- WhatsApp -->
+                <button onclick="shareWhatsApp()" class="share-btn flex flex-col items-center gap-3 p-6 bg-black border border-white/10 rounded-2xl hover:border-green-500/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                        <svg class="w-7 h-7 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <span class="text-sm font-medium text-neutral-300 group-hover:text-green-400 transition-colors">WhatsApp</span>
+                </button>
+
+                <!-- X / Twitter -->
+                <button onclick="shareTwitter()" class="share-btn flex flex-col items-center gap-3 p-6 bg-black border border-white/10 rounded-2xl hover:border-neutral-400/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <span class="text-sm font-medium text-neutral-300 group-hover:text-white transition-colors">X / Twitter</span>
+                </button>
+
+                <!-- Facebook -->
+                <button onclick="shareFacebook()" class="share-btn flex flex-col items-center gap-3 p-6 bg-black border border-white/10 rounded-2xl hover:border-blue-500/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                        <svg class="w-7 h-7 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </div>
+                    <span class="text-sm font-medium text-neutral-300 group-hover:text-blue-400 transition-colors">Facebook</span>
+                </button>
+
+                <!-- Telegram -->
+                <button onclick="shareTelegram()" class="share-btn flex flex-col items-center gap-3 p-6 bg-black border border-white/10 rounded-2xl hover:border-sky-500/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/10 flex items-center justify-center group-hover:bg-sky-500/20 transition-colors">
+                        <svg class="w-7 h-7 text-sky-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </div>
+                    <span class="text-sm font-medium text-neutral-300 group-hover:text-sky-400 transition-colors">Telegram</span>
+                </button>
+            </div>
+
+            <!-- Copiar enlace + Descargar -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <button onclick="copyLink()" id="copyBtn" class="share-btn flex items-center justify-center gap-3 p-5 bg-black border border-white/10 rounded-2xl hover:border-brand/30 group">
+                    <i data-lucide="link" class="w-5 h-5 text-neutral-400 group-hover:text-brand transition-colors"></i>
+                    <span class="text-sm font-medium text-neutral-300 group-hover:text-brand transition-colors" id="copyText">Copiar enlace del informe</span>
+                </button>
+                <button onclick="openModal()" class="share-btn flex items-center justify-center gap-3 p-5 bg-brand text-black rounded-2xl hover:bg-brand-hover">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Descargar archivo HTML</span>
+                </button>
+            </div>
+
+            <!-- Instrucciones rápidas -->
+            <div class="bg-black border border-white/10 rounded-2xl p-6 md:p-8 text-left">
+                <h3 class="font-medium mb-4 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-brand"></i>
+                    Cómo compartir el informe
+                </h3>
+                <div class="space-y-3 text-sm text-neutral-400">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-brand/10 text-brand text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                        <p><strong class="text-white">Guarda el archivo</strong> — Presiona el botón "Descargar" o usa <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-xs font-mono">Ctrl+S</kbd></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-brand/10 text-brand text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                        <p><strong class="text-white">Súbelo a internet</strong> — Opciones gratuitas: <strong class="text-white">Neocities.org</strong>, <strong class="text-white">Netlify</strong>, <strong class="text-white">GitHub Pages</strong> o <strong class="text-white">Tiiny.host</strong></p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-brand/10 text-brand text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                        <p><strong class="text-white">Copia el enlace público</strong> y pégalo en los botones de arriba para compartirlo</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-brand/10 text-brand text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">💡</span>
+                        <p><strong class="text-white">Más fácil:</strong> También puedes enviar directamente el archivo .html por <strong class="text-white">WhatsApp</strong> o <strong class="text-white">Telegram</strong> como documento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <svg width="24" height="24" viewBox="0 0 32 32"><polygon points="16,2 30,28 2,28" fill="none" stroke="#CCF32F" stroke-width="2"/></svg>
+                <span class="text-sm text-neutral-500">Proyecto Triángulo — Informe 2024</span>
+            </div>
+            <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="text-sm text-neutral-500 hover:text-brand transition-colors duration-150 flex items-center gap-2">
+                <i data-lucide="arrow-up" class="w-4 h-4"></i> Volver arriba
+            </button>
+            <div class="text-xs text-neutral-600">Documento con fines informativos</div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Menú móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(section);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-brand' : 'bg-red-500';
+            toast.className = `toast ${bgColor} text-black px-6 py-3 rounded-full text-sm font-medium shadow-lg`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Texto para compartir
+        const shareText = "🛸 Informe: El Triángulo Negro OVNI — 5,000+ avistamientos en 40+ países. La investigación más completa sobre los Large Flying Triangles.";
+        const shareUrl = window.location.href;
+
+        // WhatsApp
+        function shareWhatsApp() {
+            const url = `https://wa.me/?text=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+            window.open(url, '_blank');
+        }
+
+        // Twitter / X
+        function shareTwitter() {
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+            window.open(url, '_blank');
+        }
+
+        // Facebook
+        function shareFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            window.open(url, '_blank');
+        }
+
+        // Telegram
+        function shareTelegram() {
+            const url = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank');
+        }
+
+        // Copiar enlace
+        function copyLink() {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const btn = document.getElementById('copyText');
+                btn.textContent = '✓ ¡Enlace copiado!';
+                showToast('Enlace copiado al portapapeles');
+                setTimeout(() => { btn.textContent = 'Copiar enlace del informe'; }, 3000);
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = shareUrl;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Enlace copiado al portapapeles');
+            });
+        }
+
+        // Descargar archivo
+        function downloadFile() {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'triangulo-negro-ovni.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            closeModal();
+            showToast('Archivo descargado correctamente');
+        }
+
+        // Modal
+        function openModal() {
+            const modal = document.getElementById('saveModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('saveModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
